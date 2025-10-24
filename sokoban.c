@@ -93,23 +93,48 @@ void free_str_tab(char ** str_tab)
 
         free(str_tab);
 }
-void push(item *character, item *caisse, int previous_move, int move_up_down){
-    if (character->pos_x == caisse->pos_x && character->pos_y == caisse->pos_y){
-        if (move_up_down == 0){
+void push(item *character, item *caisse, int previous_move, int move_up_down, char **plateau)
+{
+    if (character->pos_x == caisse->pos_x && character->pos_y == caisse->pos_y)
+    {
+        if (move_up_down == 0)
+        {
             if (previous_move < character->pos_x){
                 caisse->pos_x ++;
+                if (plateau[caisse->pos_y][caisse->pos_x] == '#')
+                {
+                    character->pos_x --;
+                    caisse->pos_x --;
+                }
             }
             if (previous_move > character->pos_x){
                 caisse->pos_x --;
+                if (plateau[caisse->pos_y][caisse->pos_x] == '#')
+                {
+                    character->pos_x ++;
+                    caisse->pos_x ++;
+                }
             }
         }
         else if (move_up_down == 1) {
             if (previous_move < character->pos_y){
                 caisse->pos_y ++;
+                if (plateau[caisse->pos_y][caisse->pos_x] == '#')
+                {
+                    character->pos_y --;
+                    caisse->pos_y --;
+                }
             }
             if (previous_move > character->pos_y){
                 caisse->pos_y --;
+                if (plateau[caisse->pos_y][caisse->pos_x] == '#')
+                {
+                    character->pos_y ++;
+                    caisse->pos_y ++;
+                }
             }
         }
+        
     }
 }
+

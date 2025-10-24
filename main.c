@@ -53,7 +53,7 @@ int main(){
     } while ((fin.pos_x == character.pos_x && fin.pos_y == character.pos_y) ||
             (fin.pos_x == caisse.pos_x && fin.pos_y == caisse.pos_y));
 
-    printf("\nAppuie sur echap si vous souhaite quitter à tout instant.\n\nComment souhaitez-vous nommer votre personnage : ");
+    printf("\nBienvenue au jeu du Sokoban !\n\nAppuie sur echap si vous souhaite quitter à tout instant.\n\nComment souhaitez-vous nommer votre personnage : ");
     scanf("%s", character.name);
 
     int previous_move;
@@ -89,9 +89,8 @@ int main(){
             character.pos_x ++;
         }     
 
-        push(&character, &caisse, previous_move, move_up_down);
-
-        
+        push(&character, &caisse, previous_move, move_up_down, plateau);
+                
         plateau[fin.pos_y][fin.pos_x] = '-';
         plateau[character.pos_y][character.pos_x] = 'O';
         plateau[caisse.pos_y][caisse.pos_x] = 'X';
@@ -108,7 +107,7 @@ int main(){
         }
 
         print_tab(plateau);
-        printf("\nPosition de %s : (%d : %d)\nPour vous déplacez veuiller utiliser les touches ZQSD.\n", character.name, character.pos_y, character.pos_x);
+        printf("\nVous êtes le rond !\n\nPosition de %s : (%d : %d)\nPour vous déplacez veuiller utiliser les touches ZQSD.\n", character.name, character.pos_y, character.pos_x);
     
     }
 
@@ -120,8 +119,14 @@ int main(){
     }
 
 
-    fputs("W   W   IIIII   N   N   !\nW   W     I     NN  N   !\nW   W     I     N N N   !\nW   W     I     N  NN   !\nW w W     I     N   N   !\nWw wW     I     N   N   !\nW   W   IIIII   N   N   !\n", file);
-
+    if (lettre == 'w'){
+        fputs("W   W   IIIII   N   N   !\nW   W     I     NN  N   !\nW   W     I     N N N   !\nW   W     I     N  NN   !\nW w W     I     N   N   !\nWw wW     I     N   N   !\nW   W   IIIII   N   N   !\n", file);
+    }
+    
+    else if (lettre == 'd'){
+        fputs(" GGGG    AAA    M   M   EEEEE       OOO    V   V   EEEEE   RRRR\n G       A   A   MM MM   E          O   O   V   V   E       R   R\nG       A   A   M M M   E          O   O   V   V   E       R   R\nG  GG   AAAAA   M   M   EEEE       O   O   V   V   EEEE    RRRR \nG   G   A   A   M   M   E          O   O    V V    E       R   R\nG   G   A   A   M   M   E          O   O    V V    E       R   R\n GGG    A   A   M   M   EEEEE       OOO      V     EEEEE   R   R", file);
+    }
+    
     fputc('\n', file);
     
     int i = 0;

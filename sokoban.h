@@ -13,6 +13,6 @@ typedef struct s_item{
     char *name;
 } item;
 
-void push(item *character, item *caisse, int previous_move, int move_up_down);
+void push(item *character, item *caisse, int previous_move, int move_up_down, char **plateau);
 
 #endif
